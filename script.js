@@ -1,5 +1,8 @@
 document.documentElement.classList.add('js');
 
+// Keep the footer year current.
+document.querySelectorAll('.year').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
 const nav = document.querySelector('.nav');
 
 const hero = document.querySelector('.hero');
@@ -64,3 +67,20 @@ if (booking) {
     Cal.ns.travelmeeting("ui", { layout: "month_view" });
   });
 }
+
+// Open a collapsible section (like #trips) when a link points to it.
+const openFromHash = () => {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target && target.tagName === 'DETAILS') {
+    target.open = true;
+    target.scrollIntoView({ block: 'start' });
+  }
+};
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  const target = document.getElementById(link.getAttribute('href').slice(1));
+  if (target && target.tagName === 'DETAILS') {
+    link.addEventListener('click', () => { target.open = true; });
+  }
+});
