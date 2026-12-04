@@ -946,6 +946,16 @@ a.row:hover .row-title {
   color: var(--ink-2);
 }
 
+.booking button.detail-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.booking button.detail-btn:not(.primary):not(:hover) {
+  background: transparent;
+  color: var(--ink);
+}
+
 .booking-embed {
   min-height: 520px;
   margin: 1.25rem 0 1rem;
@@ -1356,4 +1366,62 @@ a.row:hover .row-title {
   .row-links { grid-column: 1; }
   .codes,
   .detail { padding-left: 0; }
+}
+
+/* ---------- opened sections: a solid color block, like the trip strip ---------- */
+
+.row-group[open] > .detail,
+.row-group[open] > .booking,
+.row-group[open] > .codes {
+  margin-bottom: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.5rem);
+  border-bottom: 0;
+  background: var(--trip-bg);
+  color: var(--trip-ink);
+  --ink: var(--trip-ink);
+  --ink-2: var(--trip-ink-2);
+  --line: rgba(11, 34, 48, 0.2);
+  --bg: var(--trip-bg);
+}
+
+body.dark .row-group[open] > .detail,
+body.dark .row-group[open] > .booking,
+body.dark .row-group[open] > .codes {
+  background: var(--paths-bg);
+  color: #f4f2ee;
+  --ink: #f4f2ee;
+  --ink-2: rgba(244, 242, 238, 0.72);
+  --line: rgba(244, 242, 238, 0.2);
+  --bg: var(--paths-bg);
+}
+
+/* ---------- group trips: photo + trip details ---------- */
+
+.trip-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: center;
+}
+
+.trip-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.trip-feature .trip-name {
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.trip-feature .trip-meta {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .trip-feature { grid-template-columns: 1fr; }
 }

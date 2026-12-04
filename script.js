@@ -52,19 +52,38 @@ if (ig && ig.dataset.feed) {
     .catch(() => {});
 }
 
-// Cal.com booking calendar, loaded the first time the meeting row is opened.
+// Cal.com booking calendars (free chat + 1-hour call), each loaded the first time it's shown.
 const booking = document.getElementById('booking');
 if (booking) {
+  const loaded = new Set();
+  const showCal = (slug) => {
+    booking.querySelectorAll('[data-cal]').forEach((btn) => {
+      const on = btn.dataset.cal === slug;
+      btn.classList.toggle('primary', on);
+      btn.setAttribute('aria-pressed', on);
+    });
+    booking.querySelectorAll('.booking-embed').forEach((el) => {
+      el.hidden = el.id !== `cal-${slug}`;
+    });
+    document.getElementById('cal-fallback').href = `https://cal.com/carmenscamera/${slug}`;
+    if (loaded.has(slug)) return;
+    loaded.add(slug);
+    const ns = slug.replace(/-/g, '');
+    Cal('init', ns, { origin: 'https://cal.com' });
+    Cal.ns[ns]('inline', {
+      elementOrSelector: `#cal-${slug}`,
+      calLink: `carmenscamera/${slug}`,
+      config: { layout: 'month_view' },
+    });
+    Cal.ns[ns]('ui', { layout: 'month_view' });
+  };
+  booking.querySelectorAll('[data-cal]').forEach((btn) => {
+    btn.addEventListener('click', () => showCal(btn.dataset.cal));
+  });
   booking.addEventListener('toggle', () => {
     if (!booking.open || window.Cal) return;
     (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "travelmeeting", { origin: "https://cal.com" });
-    Cal.ns.travelmeeting("inline", {
-      elementOrSelector: "#cal-booking",
-      calLink: "carmenscamera/travelmeeting",
-      config: { layout: "month_view" },
-    });
-    Cal.ns.travelmeeting("ui", { layout: "month_view" });
+    showCal(booking.querySelector('[data-cal].primary').dataset.cal);
   });
 }
 

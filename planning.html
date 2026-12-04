@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=48">
+  <link rel="stylesheet" href="styles.css?v=52">
 </head>
 <body>
 
@@ -46,15 +46,19 @@
           <span class="row-num">01</span>
           <span class="row-body">
             <span class="row-title">Group Trips</span>
-            <span class="row-desc">Adventures I plan and lead myself, where strangers become travel friends</span>
+            <span class="row-desc">Adventures I plan and lead. You're invited!</span>
           </span>
           <span class="row-cta"><span class="when-closed">See upcoming trips</span><span class="when-open">Close</span></span>
         </summary>
-        <div class="detail">
-          <!-- UPCOMING TRIPS: this is the one place to update. To add a trip, copy the <p> below and change the details; delete a trip once it has happened. -->
-          <p><strong>Costa Rica Girls Surf &amp; Yoga Trip</strong> · 2027 · with Worldpackers · Now booking</p>
+        <div class="detail trip-feature">
+          <img class="trip-photo" src="media/group-trip.jpg" alt="Carmen and three friends in white, smiling and holding certificates by a pool" width="1200" height="900" loading="lazy">
+          <div class="trip-info">
+          <!-- UPCOMING TRIPS: this is the one place to update. To change the trip, edit the name and details lines below; swap the photo by replacing media/group-trip.jpg. -->
+          <p class="trip-name"><strong>Costa Rica Girls Surf &amp; Yoga Trip</strong></p>
+          <p class="trip-meta">2027 · with Worldpackers · Now booking</p>
           <p>Join the group chat for details, or DM me with questions.</p>
           <div class="detail-actions"><a class="detail-btn primary" href="https://chat.whatsapp.com/FKAaQu9WQhG2dxmVBWzwGS" target="_blank" rel="noopener">Join the group chat</a><a class="detail-btn" href="https://ig.me/m/carmenscameraaa" target="_blank" rel="noopener">DM me on Instagram</a></div>
+          </div>
         </div>
       </details>
       <details class="row-group reveal" id="booking">
@@ -62,14 +66,19 @@
           <span class="row-num">02</span>
           <span class="row-body">
             <span class="row-title">1:1 Trip Planning</span>
-            <span class="row-desc">Help with planning, advice, and everything in between</span>
+            <span class="row-desc">Planning help, advice, and everything in between</span>
           </span>
           <span class="row-cta"><span class="when-closed">Book a meeting</span><span class="when-open">Close</span></span>
         </summary>
         <div class="booking">
-          <p>Pick a time below.</p>
-          <div class="booking-embed" id="cal-booking"></div>
-          <a class="code-cta" href="https://cal.com/carmenscamera/travelmeeting" target="_blank" rel="noopener">Open the booking page in a new tab</a>
+          <p>Time set aside just for you, whether it's a quick hello or a full planning session.</p>
+          <div class="detail-actions" role="group" aria-label="Choose a meeting">
+            <button type="button" class="detail-btn primary" data-cal="quick-chat" aria-pressed="true">Free 15 minute chat</button>
+            <button type="button" class="detail-btn" data-cal="travelmeeting" aria-pressed="false">1:1 planning call</button>
+          </div>
+          <div class="booking-embed" id="cal-quick-chat"></div>
+          <div class="booking-embed" id="cal-travelmeeting" hidden></div>
+          <a class="code-cta" id="cal-fallback" href="https://cal.com/carmenscamera/quick-chat" target="_blank" rel="noopener">Open the booking page in a new tab</a>
         </div>
       </details>
       <a class="row reveal" href="https://carmentonry.substack.com" target="_blank" rel="noopener">
@@ -136,6 +145,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=30"></script>
+  <script src="script.js?v=31"></script>
 </body>
 </html>
